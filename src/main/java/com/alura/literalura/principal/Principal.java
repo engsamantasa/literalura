@@ -24,7 +24,7 @@ public class Principal {
             var menu = """
                     
                     ----------------------------------------
-                     📚
+                    📚 Bem-vindo ao LiterAlura! 📚
                     ----------------------------------------
                     Escolha o número de sua opção:
                     
@@ -39,7 +39,7 @@ public class Principal {
                     """;
 
             System.out.println(menu);
-            System.out.print("Digite a opção desejada: ");
+            System.out.println("Digite a opção desejada: ");
             opcao = leitura.nextInt();
             leitura.nextLine();
 
@@ -47,11 +47,33 @@ public class Principal {
                 case 1:
                     buscarLivroNaWeb();
                     break;
+                case 2:
+                    System.out.println("Opção 2 - Em breve listaremos os livros do banco...");
+                    break;
+                case 3:
+                    System.out.println("Opção 3 - Em breve listaremos os autores...");
+                    break;
+                case 4:
+                    System.out.println("Opção 4 - Em breve buscaremos por ano...");
+                    break;
+                case 5:
+                    System.out.println("Opção 5 - Em breve filtraremos por idioma...");
+                    break;
                 case 0:
                     System.out.println("Encerrando o LiterAlura. Até logo!");
                     break;
                 default:
                     System.out.println("Opção inválida! Tente novamente.");
+            }
+
+            if (opcao != 0) {
+                System.out.println("\nPressione ENTER para continuar ou digite 'n' para sair...");
+                var continuar = leitura.nextLine();
+
+                if (continuar.equalsIgnoreCase("n")) {
+                    opcao = 0;
+                    System.out.println("Encerrando o LiterAlura. Até logo!");
+                }
             }
         }
     }
