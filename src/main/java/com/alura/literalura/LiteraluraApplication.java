@@ -1,8 +1,6 @@
 package com.alura.literalura;
 
-import com.alura.literalura.model.DadosResposta;
-import com.alura.literalura.service.ConsumoApi;
-import com.alura.literalura.service.ConverteDados;
+import com.alura.literalura.principal.Principal;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -17,12 +15,7 @@ public class LiteraluraApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
-		var consumoApi = new ConsumoApi();
-		var json = consumoApi.obterDados("https://gutendex.com/books/?search=dom%20casmurro");
-		var conversor = new ConverteDados();
-
-		DadosResposta dados = conversor.obterDados(json, DadosResposta.class);
-		System.out.println("\n--- RESULTADO DA CONVERSÃO ---");
-		System.out.println(dados);
+		Principal principal = new Principal();
+		principal.exibeMenu();
 	}
 }
