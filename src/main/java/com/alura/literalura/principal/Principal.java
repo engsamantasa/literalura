@@ -65,7 +65,7 @@ public class Principal {
                     listarAutoresRegistrados();
                     break;
                 case 4:
-                    System.out.println("Opção 4 - Em breve buscaremos por ano...");
+                    listarAutoresVivosNoAno();
                     break;
                 case 5:
                     listarLivrosPorIdioma();
@@ -175,6 +175,32 @@ public class Principal {
         } else {
             System.out.println("\n--- Livros no idioma '" + idioma + "' ---");
             livros.forEach(System.out::println);
+        }
+    }
+
+    private void listarAutoresVivosNoAno() {
+        System.out.println("Insira o ano que deseja pesquisar:");
+
+        try {
+            var ano = leitura.nextInt();
+            leitura.nextLine(); // Consome o "Enter"
+
+            List<Autor> autores = autorRepository.autoresVivosEmDeterminadoAno(ano);
+
+            if (autores.isEmpty()) {
+                System.out.println("\nNenhum autor vivo encontrado no ano de " + ano + " no nosso banco de dados.");
+            } else {
+                System.out.println("\n--- Autores vivos no ano de " + ano + " ---");
+                autores.forEach(a -> {
+                    System.out.println("Autor: " + a.getNome());
+                    System.out.println("Nascimento: " + a.getAnoNascimento());
+                    System.out.println("Falecimento: " + a.getAnoFalecimento());
+                    System.out.println("--------------------------");
+                });
+            }
+        } catch (Exception e) {
+            System.out.println("\nAno inválido! Por favor, insira um número inteiro.");
+            leitura.nextLine();
         }
     }
 
