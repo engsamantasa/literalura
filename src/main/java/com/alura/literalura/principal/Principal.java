@@ -1,23 +1,32 @@
 package com.alura.literalura.principal;
 
+import com.alura.literalura.model.Autor;
 import com.alura.literalura.model.DadosLivro;
 import com.alura.literalura.model.DadosResposta;
+import com.alura.literalura.model.Livro;
+import com.alura.literalura.repository.AutorRepository;
+import com.alura.literalura.repository.LivroRepository;
 import com.alura.literalura.service.ConsumoApi;
 import com.alura.literalura.service.ConverteDados;
 
+import java.util.Optional;
 import java.util.Scanner;
 
 public class Principal {
 
     private Scanner leitura = new Scanner(System.in);
-
-
     private ConsumoApi consumoApi = new ConsumoApi();
     private ConverteDados conversor = new ConverteDados();
-
-
     private final String ENDERECO = "https://gutendex.com/books/?search=";
 
+
+    private LivroRepository livroRepository;
+    private AutorRepository autorRepository;
+
+    public Principal(LivroRepository livroRepository, AutorRepository autorRepository) {
+        this.livroRepository = livroRepository;
+        this.autorRepository = autorRepository;
+    }
     public void exibeMenu() {
         var opcao = -1;
         while (opcao != 0) {
@@ -81,18 +90,35 @@ public class Principal {
     private void buscarLivroNaWeb() {
         System.out.println("Digite o nome do livro para busca:");
         var nomeLivro = leitura.nextLine();
-
-
         var json = consumoApi.obterDados(ENDERECO + nomeLivro.replace(" ", "%20"));
-
-
         DadosResposta dados = conversor.obterDados(json, DadosResposta.class);
 
-
         if (dados.resultados() != null && !dados.resultados().isEmpty()) {
-            DadosLivro livroEncontrado = dados.resultados().get(0);
-            System.out.println("\nLivro Encontrado:");
-            System.out.println(livroEncontrado);
+            DadosLivro dadosLivro = dados.resultados().get(0);
+
+
+            Livro livro = new Livro(dadosLivro);
+            Autor autor = new Autor(dadosLivro.autores().get(0));
+
+
+            Optional<Autor> autorExistente = autorRepository.findByNome(autor.getNome());
+            if (autorExistente.isPresent()) {
+                autor = autorExistente.get();
+            } else {
+                autorRepository.save(autor); // Salva o autor novo
+            }
+
+
+            livro.setAutor(autor);
+
+            try {
+                livroRepository.save(livro);
+                System.out.println("\nLivro Encontrado e Salvo no Banco de Dados:");
+                System.out.println(livro);
+            } catch (Exception e) {
+                System.out.println("\nEste livro já está cadastrado no banco de dados!");
+            }
+
         } else {
             System.out.println("\nLivro não encontrado na API.");
         }
