@@ -23,13 +23,3 @@ O sistema conta com um menu interativo que permite ao usuário:
 - **Jackson (ObjectMapper)** (Desserialização de JSON)
 - **Maven** (Gerenciamento de dependências)
 
-## ⚙️ Como Executar
-
-### Pré-requisitos
-- Ter o **Java JDK** instalado (versão 17 ou superior).
-- Ter o **PostgreSQL** instalado e rodando na porta padrão (`5432`).
-
-### Passos
-1. Clone este repositório:
-   ```bash
-   git clone [https://github.com/SEU_USUARIO/literalura.git](https://github.com/SEU_USUARIO/literalura.git)
